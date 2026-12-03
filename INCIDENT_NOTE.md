@@ -18,12 +18,36 @@ Copy the block below once for every fault you fixed.
 - **Fix:** changed the if_exists parameter from 'append' to 'replace'
 - **Prevention:** Compare the loaded row count against the transformed DataFrame. This would help detect duplicate records before incorrect figures reach the Streamlit dashboard.
 
-### Fault 1
+### Fault 2
+
+- **Symptom:** Finance supplied targets for both stores for February, March and April, but none appeared in the report.
+- **Root cause:** The clean_targets() function in transform.py had two transformation faults. The store ID extraction was case-sensitive and did not handle hyphens, 
+while the date conversion interpreted UK dates incorrectly, causing all target months to become January.
+- **Fix:** Standardised store names to uppercase and updated the regular expression to support spaces and hyphens. Added dayfirst=True to the date conversion.
+- **Prevention:** Introduce unit tests covering inconsistent store naming formats and UK date formats. Also validate that every expected store/month combination has a matching target before loading the report.
+
+### Fault 3
 
 - **Symptom:** what someone saw, and which message it explains.
 - **Root cause:** the file and function, and why the code gave the wrong result.
 - **Fix:** what you changed.
 - **Prevention:** a test, a check or a habit that would catch this next time.
+
+### Fault 4
+
+- **Symptom:** what someone saw, and which message it explains.
+- **Root cause:** the file and function, and why the code gave the wrong result.
+- **Fix:** what you changed.
+- **Prevention:** a test, a check or a habit that would catch this next time.
+
+### Fault 5
+
+- **Symptom:** what someone saw, and which message it explains.
+- **Root cause:** the file and function, and why the code gave the wrong result.
+- **Fix:** what you changed.
+- **Prevention:** a test, a check or a habit that would catch this next time.
+
+
 
 
 ## Checks after the fixes

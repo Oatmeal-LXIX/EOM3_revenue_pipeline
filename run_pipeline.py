@@ -23,6 +23,17 @@ def main() -> None:
     report = add_targets(summary, clean_targets(targets))
     print(report.to_string(index=False))
 
+    cleaned_targets = clean_targets(targets)
+
+    print("Original finance targets:")
+    print(targets)
+
+    print("Cleaned finance targets:")
+    print(cleaned_targets)
+
+    print("Revenue summary:")
+    print(summary)
+
     print("Loaded", load_table(report, TABLE, engine, SCHEMA), "rows into", TABLE)
     print("Totals match the source:", check_totals(engine, TABLE, SCHEMA, REPORT_START, REPORT_END))
 
