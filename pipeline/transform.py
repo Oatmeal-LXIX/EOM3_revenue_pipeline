@@ -28,11 +28,20 @@ def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
     store = targets["store"].str.upper().str.strip()
     store_id = store.str.extract(r"STORE[- ]?(\d+)")[0]
     month_start = pd.to_datetime(targets["month_start"], dayfirst=True)
-    return pd.DataFrame({
+    submitted = pd.to_datetime(targets["submitted"])
+    month_start = pd.to_datetime(targets["month_start"], dayfirst=True)
+    submitted = pd.to_datetime(targets["submitted"])
+
+    cleaned = pd.DataFrame({
         "store_id": pd.to_numeric(store_id).astype("Int64"),
         "month": month_start.dt.to_period("M").dt.to_timestamp(),
         "target_gbp": targets["target_gbp"],
+        "submitted": submitted,
     })
+    
+    cleaned = cleaned.sort_values("submitted")
+    cleaned = cleaned.drop_duplicates(subset=["store_id", "month"], keep="last")
+    return cleaned.drop(columns="submitted").reset_index(drop=True)
 
 
 def add_targets(summary: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:

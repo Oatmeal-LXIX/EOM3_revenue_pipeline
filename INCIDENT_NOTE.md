@@ -28,10 +28,10 @@ while the date conversion interpreted UK dates incorrectly, causing all target m
 
 ### Fault 3
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** The current function cleans the store names and dates, but it doesn't handle duplicate targets.
+- **Root cause:** transform.py clean_targets().
+- **Fix:** Sort targets by submission date and use drop_duplicates() on store_id and month, keeping the latest submission.
+- **Prevention:** pytest created test_clean_targets_keeps_only_the_latest_submission()
 
 ### Fault 4
 
