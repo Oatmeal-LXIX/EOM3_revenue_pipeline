@@ -32,7 +32,7 @@ def extract_payments(engine: Engine, start: str, end: str) -> pd.DataFrame:
 
     # Offline fallback: the same columns, saved from the database as a CSV file
     payments = pd.read_csv(FALLBACK_PAYMENTS_CSV, parse_dates=["payment_date", "return_date"])
-    in_period = (payments["payment_date"] >= start) & (payments["payment_date"] <= end)
+    in_period = (payments["payment_date"] >= start) & (payments["payment_date"] < end)
     return payments[in_period]
 
 
