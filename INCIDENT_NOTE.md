@@ -1,7 +1,7 @@
 # Incident note: store revenue pipeline
 
-**Your name:**
-**Date:**
+**Your name: Nasir Shakur**
+**Date: 03/12/2026**
 
 ## Summary
 
@@ -13,10 +13,18 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 1
 
+- **Symptom:** After timing out, rerunning the pipeline would add new records to the existing table instead of replacing the old ones.
+- **Root cause:** load.py function 'load_table' would append if the table exists instead of replace
+- **Fix:** changed the if_exists parameter from 'append' to 'replace'
+- **Prevention:** Compare the loaded row count against the transformed DataFrame. This would help detect duplicate records before incorrect figures reach the Streamlit dashboard.
+
+### Fault 1
+
 - **Symptom:** what someone saw, and which message it explains.
 - **Root cause:** the file and function, and why the code gave the wrong result.
 - **Fix:** what you changed.
 - **Prevention:** a test, a check or a habit that would catch this next time.
+
 
 ## Checks after the fixes
 
