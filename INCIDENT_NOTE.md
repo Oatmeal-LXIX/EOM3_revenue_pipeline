@@ -61,4 +61,4 @@ from `pytest`.
 
 ## Anything still open
 
-Faults you suspect but didn't fix, or questions you would ask the business.
+The last 3 faults(including stretch)
